@@ -1,0 +1,636 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les 16 Langages et Technologies de programmation Essentiels</title>
+    <style>
+        /* --- Styles Généraux --- */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --background-color: #f4f7f6;
+            --card-background: #ffffff;
+            --text-color: #333333;
+            --light-text-color: #555555;
+            --border-radius: 8px;
+            --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        /* --- En-tête et Barre de Recherche --- */
+        header {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        header h1 {
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .search-container {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        #searchInput {
+            flex-grow: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+        }
+
+        #searchButton {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        #searchButton:hover {
+            background-color: #2980b9;
+        }
+
+        /* --- Contenu Principal --- */
+        main {
+            padding: 2rem;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* --- Rondelle (Chip) de Langage --- */
+        .language-chip {
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .language-chip:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .chip-logo {
+            width: 70px;
+            height: 70px;
+            object-fit: contain;
+            margin-bottom: 1rem;
+        }
+
+        .chip-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--secondary-color);
+        }
+
+        .chip-description {
+            font-size: 0.9rem;
+            color: var(--light-text-color);
+        }
+        
+        /* --- Style pour la section "Projet" --- */
+        #projectSection {
+            max-width: 600px;
+            margin: 2rem auto; /* Centre la section et ajoute un espacement */
+        }
+        
+        #projectSection .language-chip {
+            cursor: default; /* Indique que la carte n'est pas cliquable */
+            text-align: left; /* Aligner le contenu à gauche pour une meilleure lisibilité */
+            align-items: flex-start; /* Aligner les éléments au début */
+        }
+        
+        #projectSection p {
+            width: 100%;
+            font-size: 1rem;
+            color: var(--text-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- Vue Détaillée --- */
+        .details-view {
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            display: none; /* Caché par défaut */
+        }
+
+        .details-view.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .details-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--background-color);
+            padding-bottom: 1.5rem;
+        }
+
+        .details-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+        }
+
+        .details-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary-color);
+        }
+
+        .details-section h3 {
+            color: var(--primary-color);
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .details-section p, .details-section ul {
+            color: var(--light-text-color);
+            margin-left: 1rem;
+        }
+
+        .details-section pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+            margin-top: 0.5rem;
+        }
+
+        .back-button {
+            margin-top: 2rem;
+            padding: 0.8rem 1.5rem;
+            background-color: var(--secondary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        .back-button:hover {
+            background-color: #1a252f;
+        }
+        
+        /* --- Section des Commentaires --- */
+        #feedbackSection {
+            background-color: var(--card-background);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        #feedbackSection h2 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--secondary-color);
+        }
+
+        #feedbackForm {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        #feedbackForm input,
+        #feedbackForm textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ccc;
+            border-radius: var(--border-radius);
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+        }
+
+        #feedbackForm textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        #feedbackForm button {
+            padding: 0.8rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: background-color 0.3s ease;
+        }
+
+        #feedbackForm button:hover {
+            background-color: #2980b9;
+        }
+
+        /* --- Pied de page --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            background-color: var(--secondary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Les 16 Langages et Technologies de programmation Essentiels</h1>
+        <div class="search-container">
+            <input type="search" id="searchInput" placeholder="Rechercher un langage (ex: Python)">
+            <button id="searchButton">Rechercher</button>
+        </div>
+    </header>
+
+    <main>
+        <section id="languagesContainer" class="grid-container">
+            <!-- Les rondelles des langages seront générées ici par JavaScript -->
+        </section>
+
+        <!-- SECTION DU PROJET -->
+        <section id="projectSection">
+            <div class="language-chip">
+                <h3 class="chip-title">Projet : Langue Française</h3>
+                <p><strong>Nom et Prénom :</strong> DOUS TAHA</p>
+                <p><strong>Classe :</strong> 2SE1</p>
+                <p><strong>Encadré par le professeur :</strong> MBARAK AZZAM NAENAA</p>
+            </div>
+        </section>
+
+        <!-- SECTION DES COMMENTAIRES -->
+        <section id="feedbackSection">
+            <h2>Vos Commentaires</h2>
+            <p style="text-align:center; color: var(--light-text-color); margin-bottom: 1.5rem;">Aidez-nous à améliorer ce site en nous envoyant vos notes.</p>
+            <form id="feedbackForm" action="mailto:ansdws3@gmail.com" method="post" enctype="text/plain">
+                <input type="email" name="email" placeholder="Votre adresse e-mail" required>
+                <textarea name="notes" placeholder="Vos notes ou commentaires" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+        </section>
+
+        <section id="detailsView" class="details-view">
+            <!-- Les détails seront affichés ici par JavaScript -->
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 - Site sur les Langages de Programmation. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // --- Données des 16 langages et technologies ---
+        const languagesData = [
+            {
+                name: 'HTML',
+                shortDesc: 'Langage de balisage standard pour créer la structure des pages web.',
+                useCases: 'Structure de tous les sites web, Contenu (textes, images, liens, formulaires).',
+                codeExample: `<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ma Page</title>
+</head>
+<body>
+    <h1>Bonjour, le monde !</h1>
+    <p>Ceci est un paragraphe.</p>
+</body>
+</html>`
+            },
+            {
+                name: 'Python',
+                shortDesc: 'Langage interprété, haut niveau et polyvalent, apprécié pour sa syntaxe claire.',
+                useCases: 'Data Science, Intelligence Artificielle, Développement Web (Django, Flask), Automatisation, Scripts.',
+                codeExample: `# Afficher un message simple
+print("Bonjour, le monde !")
+
+# Définir une fonction
+def saluer(nom):
+    return f"Bonjour, {nom} !"
+
+print(saluer("Alice"))`
+            },
+            {
+                name: 'JavaScript',
+                shortDesc: 'Le langage du Web, essentiel pour rendre les pages interactives côté client.',
+                useCases: 'Développement Web Frontend (React, Vue, Angular), Backend (Node.js), Applications Mobiles.',
+                codeExample: `// Afficher un message dans la console
+console.log("Bonjour, le monde !");
+
+// Manipuler le DOM
+document.getElementById("titre").innerText = "Nouveau Titre";`
+            },
+            {
+                name: 'Java',
+                shortDesc: 'Langage orienté objet, robuste et indépendant de la plateforme ("écrivez une fois, exécutez partout").',
+                useCases: 'Applications d\'entreprise (Backend), Développement Android, Systèmes embarqués, Big Data.',
+                codeExample: `public class Bonjour {
+    public static void main(String[] args) {
+        System.out.println("Bonjour, le monde !");
+    }
+}`
+            },
+            {
+                name: 'C#',
+                shortDesc: 'Langage moderne orienté objet développé par Microsoft, similaire à Java.',
+                useCases: 'Développement d\'applications Windows, Jeux vidéo (Unity), Applications Web (.NET Core).',
+                codeExample: `using System;
+
+class Program
+{
+    static void Main()
+    {
+        Console.WriteLine("Bonjour, le monde !");
+    }
+}`
+            },
+            {
+                name: 'C++',
+                shortDesc: 'Extension du langage C, offrant la programmation orientée objet et des performances de haut niveau.',
+                useCases: 'Jeux vidéo, Systèmes d\'exploitation, Applications hautes performances, Moteurs de physique.',
+                codeExample: `#include <iostream>
+
+int main() {
+    std::cout << "Bonjour, le monde !" << std::endl;
+    return 0;
+}`
+            },
+            {
+                name: 'PHP',
+                shortDesc: 'Langage de script côté serveur spécialement conçu pour le développement Web.',
+                useCases: 'Développement Web Backend (WordPress, Laravel, Drupal), Création de pages Web dynamiques.',
+                codeExample: `<?php
+  $nom = "le monde";
+  echo "Bonjour, " . $nom . " !";
+?>`
+            },
+            {
+                name: 'TypeScript',
+                shortDesc: 'Sur-ensemble de JavaScript qui ajoute des types statiques pour un code plus robuste et maintenable.',
+                useCases: 'Développement Web Frontend et Backend à grande échelle, Projets complexes.',
+                codeExample: `// Déclarer une variable avec un type
+let message: string = "Bonjour, le monde !";
+
+// Fonction typée
+function saluer(nom: string): string {
+  return \`Bonjour, \${nom} !\`;
+}`
+            },
+            {
+                name: 'Go',
+                shortDesc: 'Langage compilé, statique et concurrent, conçu par Google pour la simplicité et l\'efficacité.',
+                useCases: 'Réseaux et systèmes distribués, Cloud, Outils de ligne de commande, Microservices.',
+                codeExample: `package main
+
+import "fmt"
+
+func main() {
+    fmt.Println("Bonjour, le monde !")
+}`
+            },
+            {
+                name: 'Rust',
+                shortDesc: 'Langage compilé axé sur la sécurité, la concurrence et les performances, sans "ramasse-miettes".',
+                useCases: 'Programmation système, Navigateurs Web (Servo), Jeux vidéo, Applications embarquées.',
+                codeExample: `fn main() {
+    println!("Bonjour, le monde !");
+    
+    let mut x = 5;
+    x = 10;
+    println!("La valeur de x est : {}", x);
+}`
+            },
+            {
+                name: 'Swift',
+                shortDesc: 'Langage moderne et puissant développé par Apple pour créer des applications iOS, macOS, etc.',
+                useCases: 'Développement d\'applications pour l\'écosystème Apple (iOS, macOS, watchOS, tvOS).',
+                codeExample: `import Swift
+
+print("Bonjour, le monde !")
+
+var salutation = "Bonjour"
+let nom = "Alice"
+print("\\(salutation), \\(nom) !")`
+            },
+            {
+                name: 'Kotlin',
+                shortDesc: 'Langage moderne et concis pour la JVM, interopérable à 100% avec Java.',
+                useCases: 'Développement Android (langage officiel), Développement Web Backend, Applications Desktop.',
+                codeExample: `fun main() {
+    println("Bonjour, le monde !")
+    
+    val nom = "Alice"
+    println("Bonjour, $nom !")
+}`
+            },
+            {
+                name: 'Ruby',
+                shortDesc: 'Langage de script dynamique et orienté objet, connu pour sa syntaxe élégante et expressive.',
+                useCases: 'Développement Web (Ruby on Rails), Scripts, Automatisation, Prototypage.',
+                codeExample: `# Afficher un message
+puts "Bonjour, le monde !"
+
+# Définir une classe
+class Personne
+  attr_accessor :nom
+end
+
+p = Personne.new
+p.nom = "Bob"
+puts p.nom`
+            },
+            {
+                name: 'Scala',
+                shortDesc: 'Langage qui fusionne la programmation orientée objet et fonctionnelle, tournant sur la JVM.',
+                useCases: 'Big Data (Apache Spark), Applications concurrentes et distribuées, Web Backend.',
+                codeExample: `object Bonjour {
+  def main(args: Array[String]): Unit = {
+    println("Bonjour, le monde !")
+  }
+}`
+            },
+            {
+                name: 'R',
+                shortDesc: 'Langage et environnement logiciel pour le calcul statistique et les graphiques.',
+                useCases: 'Analyse de données, Data Science, Visualisation de données, Machine Learning.',
+                codeExample: `# Afficher un message
+print("Bonjour, le monde !")
+
+# Créer un vecteur et calculer la moyenne
+nombres <- c(1, 2, 3, 4, 5)
+moyenne <- mean(nombres)
+print(paste("La moyenne est :", moyenne))`
+            },
+            {
+                name: 'SQL',
+                shortDesc: 'Langage de requêtes structuré, standard pour la gestion et la manipulation de bases de données relationnelles.',
+                useCases: 'Gestion de bases de données, Analyse de données, Extraction de données, Backend.',
+                codeExample: `-- Créer une table
+CREATE TABLE Utilisateurs (
+    ID INT PRIMARY KEY,
+    Nom VARCHAR(100)
+);
+
+-- Insérer des données
+INSERT INTO Utilisateurs (ID, Nom) VALUES (1, 'Alice');
+
+-- Sélectionner des données
+SELECT * FROM Utilisateurs WHERE Nom = 'Alice';`
+            }
+        ];
+
+        // --- Éléments du DOM ---
+        const languagesContainer = document.getElementById('languagesContainer');
+        const detailsView = document.getElementById('detailsView');
+        const searchInput = document.getElementById('searchInput');
+        const searchButton = document.getElementById('searchButton');
+        const projectSection = document.getElementById('projectSection');
+        const feedbackSection = document.getElementById('feedbackSection');
+
+        // --- Fonction pour créer les rondelles de langages ---
+        function createLanguageChips() {
+            languagesContainer.innerHTML = ''; // Vider le conteneur avant de recréer
+            languagesData.forEach(lang => {
+                const chip = document.createElement('div');
+                chip.className = 'language-chip';
+                chip.dataset.langName = lang.name.toLowerCase(); // Pour la recherche
+                
+                // Remplacer les espaces et caractères spéciaux pour les noms de fichiers
+                const logoFileName = lang.name.toLowerCase().replace('#', 'sharp').replace('++', 'plusplus');
+
+                chip.innerHTML = `
+                    <img src="${logoFileName}.png" alt="${lang.name} logo" class="chip-logo" onerror="this.style.display='none'">
+                    <h3 class="chip-title">${lang.name}</h3>
+                    <p class="chip-description">${lang.shortDesc}</p>
+                `;
+                chip.addEventListener('click', () => showDetails(lang));
+                languagesContainer.appendChild(chip);
+            });
+        }
+
+        // --- Fonction pour afficher les détails d'un langage ---
+        function showDetails(lang) {
+            const logoFileName = lang.name.toLowerCase().replace('#', 'sharp').replace('++', 'plusplus');
+
+            detailsView.innerHTML = `
+                <button class="back-button" onclick="hideDetails()">← Retour</button>
+                <div class="details-header">
+                    <img src="${logoFileName}.png" alt="${lang.name} logo" class="details-logo" onerror="this.style.display='none'">
+                    <h2 class="details-title">${lang.name}</h2>
+                </div>
+                <div class="details-section">
+                    <h3>Domaines d'utilisation</h3>
+                    <p>${lang.useCases}</p>
+                </div>
+                <div class="details-section">
+                    <h3>Exemples de code importants</h3>
+                    <pre><code>${lang.codeExample}</code></pre>
+                </div>
+            `;
+            
+            languagesContainer.style.display = 'none';
+            projectSection.style.display = 'none'; // Cacher la section du projet
+            feedbackSection.style.display = 'none'; // Cacher la section des commentaires
+            detailsView.classList.add('active');
+        }
+
+        // --- Fonction pour cacher les détails et revenir à la grille ---
+        function hideDetails() {
+            detailsView.classList.remove('active');
+            languagesContainer.style.display = 'grid';
+            projectSection.style.display = 'block'; // Réafficher la section du projet
+            feedbackSection.style.display = 'block'; // Réafficher la section des commentaires
+        }
+        
+        // --- Fonctionnalité de recherche ---
+        function performSearch() {
+            const searchTerm = searchInput.value.toLowerCase();
+            // Cibler uniquement les rondelles de langage dans le conteneur principal
+            const chips = document.querySelectorAll('#languagesContainer .language-chip');
+
+            chips.forEach(chip => {
+                const langName = chip.dataset.langName;
+                if (langName.includes(searchTerm)) {
+                    chip.style.display = 'flex'; // Utiliser flex pour garder l'alignement
+                } else {
+                    chip.style.display = 'none';
+                }
+            });
+
+            // Si la recherche est vide, on réaffiche toutes les rondelles de langage
+            if (searchTerm === "") {
+                chips.forEach(chip => chip.style.display = 'flex');
+            }
+        }
+
+        // --- Initialisation et Écouteurs d'événements ---
+        document.addEventListener('DOMContentLoaded', () => {
+            createLanguageChips();
+
+            searchButton.addEventListener('click', performSearch);
+            searchInput.addEventListener('keyup', (event) => {
+                if (event.key === 'Enter') {
+                    performSearch();
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>
